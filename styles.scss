@@ -1,0 +1,38 @@
+//Importar parciales (modulos)
+@use 'impmod';
+//Variables
+$color-principal: rgb(242, 192, 192);
+$color-letra: rgb(0, 0, 13);
+$grosor-letra: 20px;
+$letra: 'Arial', sans-serif;
+$ancho-total: 800px;
+//Anidaciones
+.caja {
+    
+    box-shadow: 0px 0px 10px;
+    h1 {
+        color: darken($color-letra, 80%);
+        font-weight: $grosor-letra;
+        font-family: $letra;
+    }
+    p{
+        background: lighten($color-principal, 20%);
+        font-size: $grosor-letra;
+        font-family: $letra;
+    }
+       
+}
+//Mixins
+@mixin caja_personalizada($fondo: white){
+    background-color: $fondo;
+    border: 2px solid black;
+    box-shadow: 0px 0px 10px;
+    color: $color-letra;
+}
+.caja.especial{
+    @include caja_personalizada();
+}
+//Operadores
+.caja, .caja.especial{
+    width: $ancho-total / 4;
+}
